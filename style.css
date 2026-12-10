@@ -938,3 +938,8 @@ h2 {
     width: min(260px, 100%);
   }
 }
+@media (max-width: 760px) {
+  .profile-wrap .chip-bottom {
+    bottom: 150px !important;
+  }
+}
