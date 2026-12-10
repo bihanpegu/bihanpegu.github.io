@@ -915,3 +915,26 @@ h2 {
   }
 
 }
+
+/* Buttons below profile picture */
+
+.profile-wrap .hero-actions {
+  position: relative;
+  z-index: 5;
+  justify-content: center;
+  width: 100%;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .profile-wrap .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .profile-wrap .hero-actions .button {
+    width: min(260px, 100%);
+  }
+}
