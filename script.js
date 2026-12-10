@@ -1,10 +1,12 @@
 // Update your social links and email in this file before publishing.
+
 const SOCIAL_LINKS = {
-  youtube: "https://www.youtube.com/@YOUR_CHANNEL_HANDLE",
-  instagram: "https://www.instagram.com/YOUR_USERNAME/",
+  youtube: "https://youtube.com/@sakuranight7",
+  instagram: "https://www.instagram.com/_bihan_pegu/",
   facebook: "https://www.facebook.com/YOUR_PROFILE/"
 };
-const CONTACT_EMAIL = "YOUR-EMAIL@example.com";
+
+const CONTACT_EMAIL = "foranybusinessenquirydm@gmail.com";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
