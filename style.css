@@ -940,6 +940,9 @@ h2 {
 }
 @media (max-width: 760px) {
   .profile-wrap .chip-bottom {
-    bottom: 150px !important;
+    top: 55%;
+    bottom: auto !important;
+    left: 3%;
+    z-index: 3;
   }
 }
