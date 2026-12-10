@@ -1,17 +1,23 @@
-// Update your social links and email in this file before publishing.
 
+// Social links and contact information
 const SOCIAL_LINKS = {
-  youtube: "https://youtube.com/@sakuranight7",
+  youtube: "https://www.youtube.com/@sakuranight7",
   instagram: "https://www.instagram.com/_bihan_pegu/",
-  facebook: "https://www.facebook.com/YOUR_PROFILE/"
+  telegram: "https://t.me/+K4dIx2cZKsFjYTY1"
 };
 
 const CONTACT_EMAIL = "foranybusinessenquirydm@gmail.com";
 
-document.getElementById("year").textContent = new Date().getFullYear();
+// Update copyright year automatically
+const yearElement = document.getElementById("year");
 
-// Reveal sections gently as they enter the screen.
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+// Reveal sections gently as they enter the screen
 const revealItems = document.querySelectorAll(".reveal");
+
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
@@ -20,58 +26,80 @@ if ("IntersectionObserver" in window) {
         obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, {
+    threshold: 0.12
+  });
+
   revealItems.forEach(item => observer.observe(item));
-} else {
-  revealItems.forEach(item => item.classList.add("visible"));
-}
 
-// Fill social links from the settings above. Placeholder URLs are disabled.
-document.querySelectorAll("[data-link-placeholder]").forEach(link => {
-  const key = link.dataset.linkPlaceholder;
-  const url = SOCIAL_LINKS[key];
-  if (url && !url.includes("YOUR_")) {
-    link.href = url;
-  } else {
-    link.href = "#";
-    link.addEventListener("click", event => {
-      event.preventDefault();
-      alert("Add your " + key + " profile URL in script.js first.");
-    });
-  }
-});
-
-const emailLink = document.querySelector("[data-email-placeholder]");
-if (CONTACT_EMAIL && !CONTACT_EMAIL.includes("YOUR-")) {
-  emailLink.href = "mailto:" + CONTACT_EMAIL;
 } else {
-  emailLink.addEventListener("click", event => {
-    event.preventDefault();
-    alert("Add your email address in script.js first.");
+  revealItems.forEach(item => {
+    item.classList.add("visible");
   });
 }
 
-// Music only starts after the visitor presses Play. Add your own permitted
-// audio file as assets/music.mp3. Browsers block automatic audio playback.
+// Fill social media links
+document.querySelectorAll("[data-link-placeholder]").forEach(link => {
+  const key = link.dataset.linkPlaceholder;
+  const url = SOCIAL_LINKS[key];
+
+  if (url) {
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+});
+
+// Set contact email
+const emailLink = document.querySelector("[data-email-placeholder]");
+
+if (emailLink) {
+  emailLink.href = "mailto:" + CONTACT_EMAIL;
+}
+
+// Background music controls
 const music = document.getElementById("backgroundMusic");
 const musicToggle = document.getElementById("musicToggle");
 const musicLabel = document.getElementById("musicLabel");
-musicToggle.addEventListener("click", async () => {
-  if (music.paused) {
-    try {
-      await music.play();
-      musicToggle.classList.add("playing");
-      musicToggle.setAttribute("aria-pressed", "true");
-      musicToggle.setAttribute("aria-label", "Pause background music");
-      musicLabel.textContent = "Pause music";
-    } catch (error) {
-      alert("To use background music, add your audio file named music.mp3 inside the assets folder.");
+
+if (music && musicToggle && musicLabel) {
+
+  musicToggle.addEventListener("click", async () => {
+
+    if (music.paused) {
+
+      try {
+        await music.play();
+
+        musicToggle.classList.add("playing");
+        musicToggle.setAttribute("aria-pressed", "true");
+        musicToggle.setAttribute(
+          "aria-label",
+          "Pause background music"
+        );
+
+        musicLabel.textContent = "Pause music";
+
+      } catch (error) {
+        alert(
+          "Add your music.mp3 file inside the assets folder."
+        );
+      }
+
+    } else {
+
+      music.pause();
+
+      musicToggle.classList.remove("playing");
+      musicToggle.setAttribute("aria-pressed", "false");
+      musicToggle.setAttribute(
+        "aria-label",
+        "Play background music"
+      );
+
+      musicLabel.textContent = "Play music";
     }
-  } else {
-    music.pause();
-    musicToggle.classList.remove("playing");
-    musicToggle.setAttribute("aria-pressed", "false");
-    musicToggle.setAttribute("aria-label", "Play background music");
-    musicLabel.textContent = "Play music";
-  }
-});
+
+  });
+
+}
