@@ -946,3 +946,6 @@ h2 {
     z-index: 3;
   }
 }
+.profile-wrap .chip-bottom {
+  display: none !important;
+}
