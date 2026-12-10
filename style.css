@@ -749,3 +749,26 @@ h2 {
     transform: none;
   }
 }
+
+/* FORCE CREATIVE MIND INSIDE PROFILE IMAGE */
+.profile-wrap .profile-card .profile-image-wrap {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+
+.profile-wrap .profile-card .profile-image-wrap .chip-bottom {
+  position: absolute !important;
+  top: auto !important;
+  bottom: 14px !important;
+  left: 14px !important;
+  right: auto !important;
+  transform: none !important;
+  z-index: 10 !important;
+  display: block !important;
+}
+
+/* Hide any duplicate Creative Mind outside the image */
+.profile-wrap > .chip-bottom {
+  display: none !important;
+}
