@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090611">
+  <meta name="description" content="Bihan Pegu — developer and digital creator. Explore my projects, skills and current quests.">
+  <title>Bihan Pegu — Cyberpunk RPG Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="boot-screen" id="bootScreen" aria-hidden="true">
+    <div class="boot-mark">B<span>_</span></div>
+    <p>INITIALIZING PLAYER PROFILE</p>
+    <div class="boot-track"><i></i></div>
+  </div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Bihan Pegu home"><span class="brand-icon">B</span><span>BIHAN<span class="brand-dot">.</span>PEGU</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active">HOME</a>
+      <a href="#profile" class="nav-link">PROFILE</a>
+      <a href="#skills" class="nav-link">SKILLS</a>
+      <a href="#quests" class="nav-link">QUEST LOG</a>
+      <a href="#projects" class="nav-link">PROJECTS</a>
+    </nav>
+    <a class="nav-connect" href="#connect"><span class="tiny-dot"></span> CONNECT <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy reveal">
+        <div class="system-line"><span class="live-pulse"></span> SYSTEM ONLINE <span class="system-divider">/</span> PLAYER ID: BP-001</div>
+        <p class="hero-overline">WELCOME TO MY DIGITAL UNIVERSE</p>
+        <h1>BUILDING<br><span class="gradient-text">MY NEXT</span><br>LEVEL<span class="cursor-block">▌</span></h1>
+        <p class="hero-description">I'm <strong>Bihan Pegu</strong> — a developer and digital creator exploring ideas, building useful things and learning with every project.</p>
+        <div class="role-console"><span class="console-prompt">&gt;</span><span id="roleText">Android Developer</span><span class="typing-caret">_</span></div>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#projects">EXPLORE PROJECTS <span>↗</span></a>
+          <a class="btn btn-ghost" href="#profile">VIEW PLAYER PROFILE <span>⌄</span></a>
+        </div>
+        <div class="hero-footnote"><span class="footnote-line"></span> CURRENTLY CREATING MY OWN PATH</div>
+      </div>
+
+      <div class="player-stage reveal" id="profile">
+        <div class="stage-orbit orbit-a"></div><div class="stage-orbit orbit-b"></div>
+        <div class="stage-cross cross-one">＋</div><div class="stage-cross cross-two">＋</div>
+        <div class="player-card" id="playerCard">
+          <div class="card-topline"><span>PLAYER PROFILE</span><span class="card-code">NO. 0001</span></div>
+          <div class="portrait-frame">
+            <div class="portrait-corner pc-tl"></div><div class="portrait-corner pc-tr"></div><div class="portrait-corner pc-bl"></div><div class="portrait-corner pc-br"></div>
+            <img src="assets/profile.jpg" alt="Portrait of Bihan Pegu" class="player-photo">
+            <div class="portrait-overlay"></div>
+            <div class="portrait-tag">PLAYER DETECTED <span>●</span></div>
+            <div class="portrait-scan"></div>
+          </div>
+          <div class="player-name-row"><div><p class="micro-label">IDENTITY CONFIRMED</p><h2>BIHAN PEGU</h2></div><div class="level-badge"><small>LVL</small><strong>01</strong></div></div>
+          <p class="player-class">DEVELOPER <span>×</span> DIGITAL CREATOR</p>
+          <div class="player-divider"></div>
+          <div class="player-meta"><span><i class="status-light"></i> STATUS: ONLINE</span><span>REGION: INDIA</span></div>
+          <div class="profile-tags"><span>JAVA</span><span>ANDROID</span><span>WEB</span></div>
+        </div>
+        <div class="floating-chip chip-top"><span class="chip-symbol">✧</span> CREATIVE MODE: ON</div>
+        <div class="floating-chip chip-bottom"><span class="chip-symbol">⌘</span> ALWAYS LEARNING</div>
+        <div class="stage-caption">FIG. 01 — THE PLAYER</div>
+      </div>
+      <a class="scroll-cue" href="#skills"><span class="scroll-line"></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="section-shell section-block" id="skills">
+      <div class="section-heading reveal"><div><p class="section-index">01 / CHARACTER LOADOUT</p><h2>SKILL <span class="gradient-text">DECK</span></h2></div><p class="section-note">TOOLS IN MY INVENTORY<br><span>Hover or tap a card to inspect</span></p></div>
+      <div class="skill-grid">
+        <button class="skill-card reveal" data-skill="Java Programming" data-detail="Writing application logic and exploring object-oriented programming."><span class="skill-rarity rarity-epic">EPIC CLASS</span><span class="skill-icon">{ }</span><strong>Java</strong><small>PROGRAMMING</small><span class="skill-bottom"><span>SKILL EQUIPPED</span><b>↗</b></span></button>
+        <button class="skill-card reveal" data-skill="Android Development" data-detail="Building Android applications and experimenting with mobile interfaces."><span class="skill-rarity rarity-legend">LEGENDARY</span><span class="skill-icon">▣</span><strong>Android</strong><small>APP DEVELOPMENT</small><span class="skill-bottom"><span>SKILL EQUIPPED</span><b>↗</b></span></button>
+        <button class="skill-card reveal" data-skill="XML" data-detail="Structuring Android layouts and interface components with XML."><span class="skill-rarity rarity-rare">RARE CLASS</span><span class="skill-icon">⌘</span><strong>XML</strong><small>UI STRUCTURE</small><span class="skill-bottom"><span>SKILL EQUIPPED</span><b>↗</b></span></button>
+        <button class="skill-card reveal" data-skill="HTML & CSS" data-detail="Creating responsive web pages, layouts and visual experiences."><span class="skill-rarity rarity-epic">EPIC CLASS</span><span class="skill-icon">◇</span><strong>HTML & CSS</strong><small>WEB DEVELOPMENT</small><span class="skill-bottom"><span>SKILL EQUIPPED</span><b>↗</b></span></button>
+        <button class="skill-card reveal" data-skill="Git & GitHub" data-detail="Managing code versions and publishing projects with GitHub."><span class="skill-rarity rarity-rare">RARE CLASS</span><span class="skill-icon">⌥</span><strong>Git & GitHub</strong><small>VERSION CONTROL</small><span class="skill-bottom"><span>SKILL EQUIPPED</span><b>↗</b></span></button>
+        <button class="skill-card reveal" data-skill="UI/UX Design" data-detail="Planning clear interfaces and shaping user-friendly digital experiences."><span class="skill-rarity rarity-epic">EPIC CLASS</span><span class="skill-icon">✳</span><strong>UI / UX</strong><small>INTERFACE DESIGN</small><span class="skill-bottom"><span>SKILL EQUIPPED</span><b>↗</b></span></button>
+      </div>
+      <div class="skill-inspector" id="skillInspector" aria-live="polite"><span class="inspector-mark">✦</span><span><b id="skillTitle">SELECT A SKILL CARD</b><small id="skillDetail">Your selected skill details will appear here.</small></span><span class="inspector-hint">SKILL INSPECTOR</span></div>
+    </section>
+
+    <section class="section-shell section-block quest-section" id="quests">
+      <div class="section-heading reveal"><div><p class="section-index">02 / PROGRESS TRACKER</p><h2>QUEST <span class="gradient-text">LOG</span></h2></div><p class="section-note">THE JOURNEY SO FAR<br><span>Every build starts with a first step</span></p></div>
+      <div class="quest-layout">
+        <div class="quest-intro reveal"><div class="quest-emblem">✧</div><p class="micro-label">MAIN STORYLINE</p><h3>THE<br>BUILDER'S<br><span class="gradient-text">PATH</span></h3><p class="quest-intro-copy">Learning by making. Each project is a new quest, each challenge unlocks another skill.</p><div class="quest-status"><span class="live-pulse"></span> JOURNEY IN PROGRESS</div></div>
+        <div class="quest-timeline">
+          <article class="quest-item reveal"><div class="quest-marker active-marker"><span>01</span></div><div class="quest-content"><div class="quest-top"><span class="quest-state state-active">● ACTIVE QUEST</span><span class="quest-type">ANDROID / AI</span></div><h3>Build BIHAN AI</h3><p>Developing a personal AI assistant experience with chat, document creation and a custom Android interface.</p><div class="quest-tags"><span>JAVA</span><span>ANDROID</span><span>AI INTEGRATION</span></div><button class="quest-expand" aria-expanded="false">VIEW QUEST DETAILS <span>＋</span></button><div class="quest-extra"><p>Objective: keep improving the app experience, refine the interface and expand useful features.</p></div></div></article>
+          <article class="quest-item reveal"><div class="quest-marker"><span>02</span></div><div class="quest-content"><div class="quest-top"><span class="quest-state state-active">● IN DEVELOPMENT</span><span class="quest-type">ANDROID / JAVA</span></div><h3>BIHAN KEY GENERATOR</h3><p>Creating an Android license-key management app with an admin dashboard and local key management.</p><div class="quest-tags"><span>JAVA</span><span>ANDROID UI</span><span>SHARED PREFERENCES</span></div><button class="quest-expand" aria-expanded="false">VIEW QUEST DETAILS <span>＋</span></button><div class="quest-extra"><p>Objective: polish the dashboard, improve key management flows and complete the app experience.</p></div></div></article>
+          <article class="quest-item reveal"><div class="quest-marker"><span>03</span></div><div class="quest-content"><div class="quest-top"><span class="quest-state state-planned">◇ NEXT QUEST</span><span class="quest-type">FILE TOOLS</span></div><h3>FILE EDITOR</h3><p>Planning a mobile file utility for exploring, understanding and editing supported file formats.</p><div class="quest-tags"><span>ANDROID</span><span>FILE SYSTEM</span><span>JAVA</span></div><button class="quest-expand" aria-expanded="false">VIEW QUEST DETAILS <span>＋</span></button><div class="quest-extra"><p>Objective: build a clear file explorer and practical tools for supported text and archive formats.</p></div></div></article>
+          <article class="quest-item reveal"><div class="quest-marker"><span>04</span></div><div class="quest-content"><div class="quest-top"><span class="quest-state state-active">● LIVE WORLD</span><span class="quest-type">WEB / CREATOR</span></div><h3>PERSONAL PORTFOLIO</h3><p>Building this portfolio as a home for my developer work, creative projects and online presence.</p><div class="quest-tags"><span>HTML</span><span>CSS</span><span>GITHUB PAGES</span></div><button class="quest-expand" aria-expanded="false">VIEW QUEST DETAILS <span>＋</span></button><div class="quest-extra"><p>Objective: keep the portfolio updated as new skills, experiments and projects take shape.</p></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="projects">
+      <div class="section-heading reveal"><div><p class="section-index">03 / BUILD ARCHIVE</p><h2>PROJECT <span class="gradient-text">INVENTORY</span></h2></div><p class="section-note">SELECTED BUILDS<br><span>Projects from my digital workshop</span></p></div>
+      <div class="project-grid">
+        <article class="project-card reveal"><div class="project-art art-ai"><span class="art-orbit"></span><span class="art-glyph">✳</span><span class="art-label">AI / ASSISTANT</span></div><div class="project-info"><div class="project-meta"><span>01 / ANDROID</span><span class="project-status">IN PROGRESS</span></div><h3>BIHAN AI</h3><p>A personal AI assistant project focused on conversational help and document creation.</p><div class="project-stack"><span>JAVA</span><span>ANDROID</span><span>AI</span></div></div></article>
+        <article class="project-card reveal"><div class="project-art art-key"><span class="key-graphic">⌘</span><span class="art-label">LICENSE / TOOL</span></div><div class="project-info"><div class="project-meta"><span>02 / ANDROID</span><span class="project-status">IN PROGRESS</span></div><h3>BIHAN KEY GENERATOR</h3><p>An admin-style Android app concept for creating and managing application license keys.</p><div class="project-stack"><span>JAVA</span><span>ANDROID</span><span>UI DESIGN</span></div></div></article>
+        <article class="project-card reveal"><div class="project-art art-web"><span class="web-window"><i></i><i></i><i></i><b>&lt;/&gt;</b></span><span class="art-label">WEB / PORTFOLIO</span></div><div class="project-info"><div class="project-meta"><span>03 / WEB</span><span class="project-status">LIVE</span></div><h3>BIHAN PEGU PORTFOLIO</h3><p>A personal website showcasing my developer identity, skills, projects and creator links.</p><div class="project-stack"><span>HTML</span><span>CSS</span><span>GITHUB PAGES</span></div><a class="project-link" href="https://bihanpegu.github.io/" target="_blank" rel="noopener">OPEN LIVE SITE ↗</a></div></article>
+      </div>
+    </section>
+
+    <section class="section-shell connect-panel reveal" id="connect">
+      <div class="connect-copy"><p class="section-index">04 / OPEN CHANNEL</p><h2>LET'S BUILD<br><span class="gradient-text">SOMETHING</span><br>TOGETHER.</h2><p>Have an idea, a project or just want to connect? Find me across the network.</p></div>
+      <div class="network-list">
+        <a href="https://youtube.com/@sakuranight7" target="_blank" rel="noopener" class="network-link"><span class="network-icon">▶</span><span><b>YOUTUBE</b><small>@sakuranight7</small></span><span class="network-arrow">↗</span></a>
+        <a href="https://instagram.com/_bihan_pegu" target="_blank" rel="noopener" class="network-link"><span class="network-icon">◎</span><span><b>INSTAGRAM</b><small>@_bihan_pegu</small></span><span class="network-arrow">↗</span></a>
+        <a href="https://t.me/+K4dIx2cZKsFjYTY1" target="_blank" rel="noopener" class="network-link"><span class="network-icon">➤</span><span><b>TELEGRAM</b><small>Join my channel</small></span><span class="network-arrow">↗</span></a>
+        <a href="mailto:foranybusinessenquirydm@gmail.com" class="network-link"><span class="network-icon">✉</span><span><b>EMAIL</b><small>Business enquiries</small></span><span class="network-arrow">↗</span></a>
+      </div>
+      <div class="connect-decoration">BP<span>_</span></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-icon">B</span><span>BIHAN<span class="brand-dot">.</span>PEGU</span></a><p>DESIGNED AS A DIGITAL QUEST <span>✦</span> BUILT WITH CURIOSITY</p><span>© <span id="year"></span> BIHAN PEGU</span></footer>
+
+  <button class="music-toggle" id="musicToggle" aria-label="Play background music" aria-pressed="false"><span class="music-bars"><i></i><i></i><i></i><i></i></span><span id="musicLabel">SOUND OFF</span></button>
+  <audio id="backgroundMusic" src="assets/music.mp3" loop preload="none"></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
